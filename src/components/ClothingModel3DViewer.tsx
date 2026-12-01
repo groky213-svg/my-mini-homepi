@@ -4,6 +4,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { audio } from '../utils/audio';
+import { withBaseUrl } from '../utils/assetUrl';
 
 THREE.Cache.enabled = true;
 
@@ -482,9 +483,10 @@ export const ClothingModel3DViewer: React.FC<ClothingModel3DViewerProps> = ({
     const loadedGroup = new THREE.Group();
     scene.add(loadedGroup);
 
+    const resolvedModelUrl = withBaseUrl(modelUrl);
     const gltfLoader = new GLTFLoader();
     gltfLoader.load(
-      modelUrl,
+      resolvedModelUrl,
       (gltf) => {
         if (disposed) {
           disposeObjectResources(gltf.scene);

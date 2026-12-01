@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { PinItem, TasteItem } from '../types';
 import { audio } from '../utils/audio';
+import { withBaseUrl } from '../utils/assetUrl';
 import { ClothingModel3DViewer } from './ClothingModel3DViewer';
 
 interface TasteGalleryProps {
@@ -122,7 +123,7 @@ export const TasteGallery: React.FC<TasteGalleryProps> = ({
       id: `taste_${Date.now()}`,
       title: newTitle.trim(),
       category: newCategory,
-      imageUrl: newImageUrl.trim(),
+      imageUrl: withBaseUrl(newImageUrl.trim()),
       description: newDescription.trim() || '2000년대 감성 취향 아카이브',
       author: '나 (미니홈피 주인)',
       createdAt: '2004.10.25 18:20',
@@ -736,7 +737,7 @@ export const TasteGallery: React.FC<TasteGalleryProps> = ({
                     <button
                       type="button"
                       onClick={() => {
-                        setNewImageUrl('/assets/aistudio/image_23635061.png');
+                        setNewImageUrl(withBaseUrl('/assets/aistudio/image_23635061.png'));
                         setNewTitle('Y2K 핑크&라임 벨루어 플랫레이');
                         setNewCategory('fashion');
                       }}
@@ -747,7 +748,7 @@ export const TasteGallery: React.FC<TasteGalleryProps> = ({
                     <button
                       type="button"
                       onClick={() => {
-                        setNewImageUrl('/assets/aistudio/image_1c869a35.png');
+                        setNewImageUrl(withBaseUrl('/assets/aistudio/image_1c869a35.png'));
                         setNewTitle('아베크롬비 핑크 스트라이프 헨리넥');
                         setNewCategory('fashion');
                       }}
@@ -758,7 +759,7 @@ export const TasteGallery: React.FC<TasteGalleryProps> = ({
                     <button
                       type="button"
                       onClick={() => {
-                        setNewImageUrl('/assets/aistudio/image_90a99465.png');
+                        setNewImageUrl(withBaseUrl('/assets/aistudio/image_90a99465.png'));
                         setNewTitle('NYN 그레이 카라 캡소매 티');
                         setNewCategory('fashion');
                       }}
@@ -769,7 +770,7 @@ export const TasteGallery: React.FC<TasteGalleryProps> = ({
                     <button
                       type="button"
                       onClick={() => {
-                        setNewImageUrl('/assets/aistudio/image_a82553a5.png');
+                        setNewImageUrl(withBaseUrl('/assets/aistudio/image_a82553a5.png'));
                         setNewTitle('오션 퍼시픽 파스텔 체크 셔츠');
                         setNewCategory('fashion');
                       }}
@@ -780,7 +781,7 @@ export const TasteGallery: React.FC<TasteGalleryProps> = ({
                     <button
                       type="button"
                       onClick={() => {
-                        setNewImageUrl('/assets/aistudio/image_6e0e768c.png');
+                        setNewImageUrl(withBaseUrl('/assets/aistudio/image_6e0e768c.png'));
                         setNewTitle('핫핑크 도트 오프숄더 7부 티');
                         setNewCategory('fashion');
                       }}
@@ -850,7 +851,7 @@ export const TasteGallery: React.FC<TasteGalleryProps> = ({
                     className="relative border-2 border-dashed border-[#ff7e36] bg-gray-100 overflow-hidden cursor-crosshair select-none max-h-[360px]"
                   >
                     <img
-                      src={newImageUrl}
+                      src={withBaseUrl(newImageUrl)}
                       alt="미리보기"
                       referrerPolicy="no-referrer"
                       className="w-full h-auto max-h-[360px] object-contain block mx-auto pointer-events-none"

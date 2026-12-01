@@ -20,6 +20,7 @@ import {
   isFictionalAuthor
 } from './data/defaultData';
 import { audio } from './utils/audio';
+import { withBaseUrl } from './utils/assetUrl';
 import { HeaderNav } from './components/HeaderNav';
 import { LeftProfile } from './components/LeftProfile';
 import { MiniRoomCanvas } from './components/MiniRoomCanvas';
@@ -120,64 +121,70 @@ export default function App() {
         const card3dTemplate = INITIAL_TASTE_ITEMS.find((t) => t.id === 'taste_y2k_3d_set_card');
         return parsed.map((h) => {
           let updatedTasteItems = h.tasteItems.map((item) => {
-            if (item.id === 'taste_y2k_flatlay' && !item.model3dUrl) {
+            const normalizedItem: TasteItem = {
+              ...item,
+              imageUrl: withBaseUrl(item.imageUrl),
+              model3dUrl: item.model3dUrl ? withBaseUrl(item.model3dUrl) : item.model3dUrl
+            };
+            if (normalizedItem.id === 'taste_y2k_flatlay' && !normalizedItem.model3dUrl) {
               return {
-                ...item,
-                model3dUrl: '/models/clothing-set.glb',
+                ...normalizedItem,
+                model3dUrl: withBaseUrl('/models/clothing-set.glb'),
                 modelLabel: 'Y2K 핑크&라임 의상 세트 3D',
                 defaultViewMode: '2d' as const
               };
             }
             if (
-              item.id === 'taste_y2k_op_plaid' &&
-              (item.model3dUrl !== '/models/op-plaid-shirt.glb' || item.defaultViewMode !== '3d')
+              normalizedItem.id === 'taste_y2k_op_plaid' &&
+              (normalizedItem.model3dUrl !== withBaseUrl('/models/op-plaid-shirt.glb') ||
+                normalizedItem.defaultViewMode !== '3d')
             ) {
               return {
-                ...item,
+                ...normalizedItem,
                 description:
                   '핑크·옐로우·민트·라벤더 파스텔 체크 배색이 상큼한 Ocean Pacific 빈티지 반팔 셔츠. 사진을 누르면 전용 3D 체크 셔츠 모델이 핑크 스튜디오에서 바로 열립니다!',
                 moodTags: ['#오션퍼시픽', '#파스텔체크', '#3D체크셔츠', '#Y2K반팔셔츠'],
-                model3dUrl: '/models/op-plaid-shirt.glb',
+                model3dUrl: withBaseUrl('/models/op-plaid-shirt.glb'),
                 modelLabel: '오션 퍼시픽(Op) 파스텔 체크 셔츠 3D',
                 defaultViewMode: '3d' as const,
                 studioTheme: 'cyPink' as const
               };
             }
             if (
-              item.id === 'taste_y2k_nyn_polo' &&
-              (item.model3dUrl !== '/models/nyn-gray-polo.glb' ||
-                item.defaultViewMode !== '3d' ||
-                item.studioTheme !== 'cream')
+              normalizedItem.id === 'taste_y2k_nyn_polo' &&
+              (normalizedItem.model3dUrl !== withBaseUrl('/models/nyn-gray-polo.glb') ||
+                normalizedItem.defaultViewMode !== '3d' ||
+                normalizedItem.studioTheme !== 'cream')
             ) {
               return {
-                ...item,
+                ...normalizedItem,
                 description:
                   '잔꽃무늬 퀼트 이불 위에 올려둔 2000년대 빈티지 차콜 그레이 폴로 티셔츠! 사진을 누르면 전용 3D 그레이 폴로 모델이 크림 스튜디오에서 바로 열립니다.',
                 moodTags: ['#빈티지폴로', '#NYN레터링', '#3D그레이폴로', '#코티지Y2K'],
-                model3dUrl: '/models/nyn-gray-polo.glb',
+                model3dUrl: withBaseUrl('/models/nyn-gray-polo.glb'),
                 modelLabel: 'NYN BEE BEE 90 그레이 폴로 3D',
                 defaultViewMode: '3d' as const,
                 studioTheme: 'cream' as const
               };
             }
             if (
-              item.id === 'taste_y2k_pink_polka' &&
-              (item.model3dUrl !== '/models/pink-polka-top.glb' ||
-                item.defaultViewMode !== '3d' ||
-                item.studioTheme !== 'cyPink')
+              normalizedItem.id === 'taste_y2k_pink_polka' &&
+              (normalizedItem.model3dUrl !== withBaseUrl('/models/pink-polka-top.glb') ||
+                normalizedItem.defaultViewMode !== '3d' ||
+                normalizedItem.studioTheme !== 'cyPink')
             ) {
               return {
-                ...item,
+                ...normalizedItem,
                 description:
                   '앤틱 플로럴 패치워크 퀼트와 어우러지는 사랑스러운 핫핑크 물방울 오프숄더 티셔츠! 사진을 누르면 전용 3D 핫핑크 도트 모델이 핑크 스튜디오에서 바로 열립니다.',
                 moodTags: ['#핑크도트', '#오프숄더티', '#3D핑크도트', '#Y2K러블리'],
-                model3dUrl: '/models/pink-polka-top.glb',
+                model3dUrl: withBaseUrl('/models/pink-polka-top.glb'),
                 modelLabel: '핫핑크 화이트 도트 오프숄더 3D',
                 defaultViewMode: '3d' as const,
                 studioTheme: 'cyPink' as const
               };
             }
-            return item;
+            return normalizedItem;
           });
 
           if (h.id === 'user_me') {
@@ -222,7 +229,10 @@ export default function App() {
           return {
             ...h,
             isFictional: isNeighborFictional,
-            profileImg: h.id === 'user_me' ? '/assets/aistudio/image_23635061.png' : h.profileImg,
+            profileImg:
+              h.id === 'user_me'
+                ? withBaseUrl('/assets/aistudio/image_23635061.png')
+                : withBaseUrl(h.profileImg),
             tasteItems: updatedTasteItems,
             ilchonNotes: h.ilchonNotes.map((n) => ({
               ...n,
@@ -254,7 +264,10 @@ export default function App() {
       try {
         const parsed: MyArtworkItem[] = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length === 3) {
-          return parsed;
+          return parsed.map((art) => ({
+            ...art,
+            imageUrl: withBaseUrl(art.imageUrl)
+          }));
         }
       } catch (e) {
         console.error(e);
