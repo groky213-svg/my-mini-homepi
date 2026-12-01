@@ -1,0 +1,6 @@
+{
+  "name": "싸이월드 취향 미니홈피 (Cyworld Taste Minihompy)",
+  "description": "2000년대 정통 싸이월드 감성 미니홈피에서 패션과 가구, 인테리어 취향 사진을 아카이빙하고 구매 링크 핀을 달아 공유하며, 마이룸과 미니미 꾸미기, 파도타기, 일촌평, 레트로 BGM을 즐기는 취향 큐레이션 플랫폼입니다.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
